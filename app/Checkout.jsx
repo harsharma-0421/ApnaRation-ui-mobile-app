@@ -239,7 +239,7 @@ const Checkout = () => {
                         clearCart();
                         router.replace({
                             pathname: '/order-detail',
-                            params: { order: JSON.stringify(newOrder) },
+                            params: { orderId: newOrder.id },
                         });
                     }}
                 >

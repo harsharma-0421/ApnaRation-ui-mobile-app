@@ -31,7 +31,7 @@ const OrderDetail = () => {
     const router = useRouter();
     //Scroll ref to put the page on top on status change
     const scrollRef = useRef(null);
-
+    console.log('orderDetail', params);
     // Parse the order data from params
     const orderId = params.orderId || null;
     const updateOrderStatus = useOrderStore(state => state.updateOrderStatus);
@@ -42,6 +42,9 @@ const OrderDetail = () => {
             scrollRef.current?.scrollTo({y: 0, animated: true})
         }
     }, [statusModalVisible]);
+    useEffect(() => {
+        if (order) console.log('Order from zustand is: ', order);
+    }, [order])
     const currentStatus = order?.orderStatus;
     const getStatusColor = (status) => {
         switch (status) {
@@ -570,6 +573,7 @@ const createStyles = (theme) => StyleSheet.create({
         color: theme.colors.accentText,
         fontSize: theme.fontSize.lg,
         fontWeight: theme.fontWeight.bold,
+        paddingHorizontal: 12,
     },
     secondaryButton: {
         backgroundColor: theme.colors.surface,
